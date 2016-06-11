@@ -117,3 +117,53 @@ if (x) {
 ```
 
 Add cast for that case.
+
+# Casting
+
+Using Nullarihyon would make programmers to write many casts.
+It also checks casts and report warnings when:
+
+* The cast is to `_Nonnull` type, and
+* The cast changes type
+
+```objc
+NSString * _Nullable a;
+
+NSString * _Nonnull x = (NSString * _Nonnull)a;  // This is ok
+NSObject * _Nonnull y = (NSObject * _Nonnull)a;  // Warning: changes type from NSString to NSObject
+NSObject *z = (NSObject *)a;                     // This is ok; not a cast to _Nonnull
+```
+
+The exception is when source type is `id`.
+
+```objc
+id _Nullable a;
+
+NSString * _Nonnull x = (NSString * _Nonnull)a;  // This is ok
+```
+
+Feel free to write casts if you need, without worrying about typo.
+Compiler and Nullarihyon will check it.
+
+Nullarihyon also checks unnecessary casts.
+This is introduced by changing method type to return from `_Nullable` to `_Nonnull`.
+
+```objc
+NSString *x = [YouClass someMethod];  // Assume someMethod returns _Nullable
+
+// Have to write cast because nullability of x is propagated as _Nullable
+NSString * _Nonnull y = (NSString * _Nonnull)x;
+```
+
+However, you will change the type of `someMethod` to `_Nonnull`.
+And then nullability of `x` will be `_Nonnull`.
+Now, the cast to `NSString * _Nonnull` is unnecessary.
+Nullarihyon will report warning for that.
+
+Casts are unnecessary when
+
+* The destination type is `_Nonnull`
+* The source type is `_Nonnull`
+* It does not change other than nullability
+
+and they will be reported.
