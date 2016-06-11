@@ -121,6 +121,17 @@ Add cast for that case.
 # Casting
 
 Using Nullarihyon would make programmers to write many casts.
+Nullarihyon takes responsibility for that situation.
+
+It checks
+
+* If the cast is not incorrect
+* If the cast is required
+
+Feel free to write casts if you need.
+
+## Incorrect casts
+
 It also checks casts and report warnings when:
 
 * The cast is to `_Nonnull` type, and
@@ -142,8 +153,7 @@ id _Nullable a;
 NSString * _Nonnull x = (NSString * _Nonnull)a;  // This is ok
 ```
 
-Feel free to write casts if you need, without worrying about typo.
-Compiler and Nullarihyon will check it.
+## Unnecessary casts
 
 Nullarihyon also checks unnecessary casts.
 This is introduced by changing method type to return from `_Nullable` to `_Nonnull`.
