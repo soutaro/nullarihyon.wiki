@@ -1,1 +1,1 @@
-Welcome to the nullarihyon wiki!
+* [Rules](https://github.com/soutaro/nullarihyon/wiki/Rules)
