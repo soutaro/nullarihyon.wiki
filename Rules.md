@@ -32,7 +32,7 @@ name = dictionary[@"name"];
 The `dictionary[@"name"]` is `_Nullable`, and then `name` is assumed to be `_Nonnull` by nullability propagation, it would have an extra warning, which would not be reported without nullability propagation.
 For that case, you can explicitly declare variable with nullability.
 
-```
+```objc
 NSDictionary *dictionary;
 
 NSString * _Nullable name = @"initial value";
