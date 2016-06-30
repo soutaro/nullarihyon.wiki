@@ -16,9 +16,10 @@ The content of `nullfilter` is like the following.
 NSString
 YourViewController
 # AnotherViewController
+/ViewController/
 ```
 
-Each line contains a class name.
+Each line contains a class name, or a regular expression for class name enclosed by `/`.
 You can have comments with `#` symbol.
 
 # Semantics
